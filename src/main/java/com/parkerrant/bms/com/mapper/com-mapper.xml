@@ -1,0 +1,28 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "mybatis-3-mapper.dtd">
+<mapper namespace="ComMapper">
+	<select id="getComList" resultType="com">
+		select *
+		from bms_com;
+	</select>
+	<insert id="addCom" parameterType="com">
+		insert into bms_com
+		values
+		(
+			(select case when count(*)=0 then 1 else max(com_cd)+1 
+			 from bms_user), 
+			#{com_name}, 
+			#{com_order_startDate}, 
+			#{com_order_endDate}
+		);
+	</insert>
+	<update id="setCom" parameterType="com">
+		update bms_com
+		set com_name = #{com_name},
+			com_order_startDate = #{com_order_startDate},
+			com_order_endDate = #{com_order_endDate};
+	</update>
+	<delete id="deleteCom" parameterType="com">
+		delete from bms_com
+		where com_cd = #{com_cd};
+	</delete>
+</mapper>

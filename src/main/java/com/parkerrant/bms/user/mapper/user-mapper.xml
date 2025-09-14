@@ -1,0 +1,34 @@
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN" "mybatis-3-mapper.dtd">
+<mapper namespace="UserMapper">
+	<select id="isUser" resultType="user" parameterType="user">
+		select *
+		from bms_user
+		where user_id = #{user_id};
+	</select>
+	
+	<select id="getUserList" resultType="user">
+		select *
+		from bms_user
+	</select>
+	
+	<insert id="addUser" parameterType="user">
+		insert into bms_user
+		values(
+		(select case when count(*)=0 then 1 else max(user_cd)+1),
+		#{user_id},
+		#{user_pw},
+		#{user_name},
+		#{user_pnum},
+		#{user_cnum},
+		#{duty_cd},
+		#{team_cd}
+		);
+	</insert>
+	
+	<delete id="deleteUser" parameterType="user">
+		delete from bms_user
+		where user_id = #{user_id}
+		and user_pw = #{user_pw};
+	</delete>
+	
+</mapper>

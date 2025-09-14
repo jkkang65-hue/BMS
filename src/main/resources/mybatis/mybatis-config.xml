@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE configuration PUBLIC "-//mybatis.org//DTD Config 3.0//EN" "mybatis-3-config.dtd">
+
+
+<configuration>
+	
+	<!-- VO 별칭 -->
+	<typeAliases>
+		<typeAlias alias="com" type="com.parkerrant.bms.com.service.ComVO" />
+<!-- 		<typeAlias alias="team" type="com.parkerrant.bms.team.service.TeamVO" /> -->
+		<typeAlias alias="user" type="com.parkerrant.bms.user.service.UserVO" />
+	</typeAliases>
+	
+	<!-- mapper 설정 -->
+	<mappers>
+		<mapper resource="com/parkerrant/bms/com/mapper/com-mapper.xml"/>
+<!-- 		<mapper resource="com/parkerrant/bms/team/mapper/team-mapper.xml"/> -->
+		<mapper resource="com/parkerrant/bms/user/mapper/user-mapper.xml"/>
+	</mappers>
+
+	
+</configuration>
